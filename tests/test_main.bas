@@ -3,6 +3,9 @@
 $LET TEST_STRICT = TRUE
 $LET TEST_CONSOLE_ONLY = TRUE
 
+'Some tests exercise design mode, so include InForm's designer support
+$LET INFORM_DESIGNTIME = TRUE
+
 '$INCLUDE:'../InForm/extensions/Catch.bi'
 
 '$INCLUDE:'../InForm/extensions/Array.bi'

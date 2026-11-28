@@ -83,6 +83,9 @@ CONST EDITOR_IMAGE_CONTEXTMENU = 1
 ContextMenuIcon = LoadEditorImage(EDITOR_IMAGE_CONTEXTMENU)
 __UI_ClearColor ContextMenuIcon, 0, 0
 
+'Include InForm's designer support (design-mode code that user programs leave out)
+$LET INFORM_DESIGNTIME = TRUE
+
 '$INCLUDE:'extensions/Pathname.bi'
 '$INCLUDE:'extensions/GIFPlay.bi'
 '$INCLUDE:'InForm.bi'
