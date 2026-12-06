@@ -475,8 +475,8 @@ SUB __UI_ProcessInput
         END IF
 
         'Design mode specific hover:
+        $IF INFORM_DESIGNTIME = TRUE THEN
         IF __UI_DesignMode AND __UI_IsResizing = False AND __UI_IsDragging = False THEN
-            $IF INFORM_DESIGNTIME = TRUE THEN
             __UI_ResizeHandleHover = 0
             IF Control(__UI_HoveringID).ControlIsSelected AND Control(__UI_HoveringID).Type <> __UI_Type_MenuBar AND Control(__UI_HoveringID).Type <> __UI_Type_MenuItem THEN
                 IF __UI_MouseLeft >= Control(__UI_HoveringID).Left + Control(Control(__UI_HoveringID).ParentID).Left + Control(__UI_HoveringID).Width - 8 AND __UI_MouseTop >= Control(__UI_HoveringID).Top + Control(Control(__UI_HoveringID).ParentID).Top + Control(__UI_HoveringID).Height / 2 - 4 AND __UI_MouseTop <= Control(__UI_HoveringID).Top + Control(Control(__UI_HoveringID).ParentID).Top + Control(__UI_HoveringID).Height / 2 + 4 THEN
@@ -513,8 +513,8 @@ SUB __UI_ProcessInput
                     END IF
                 END IF
             END IF
-            $END IF
         END IF
+        $END IF
 
         IF Control(__UI_Focus).Type = __UI_Type_MenuBar AND Control(__UI_HoveringID).Type = __UI_Type_MenuBar THEN
             IF __UI_TotalActiveMenus = 0 THEN
@@ -715,8 +715,8 @@ SUB __UI_UpdateDisplay
                 _DEST 0
             END IF
 
+            $IF INFORM_DESIGNTIME = TRUE THEN
             IF i = __UI_FirstSelectedID _ANDALSO __UI_DesignMode = True _ANDALSO __UI_ShowInvisibleControls = True _ANDALSO __UI_IsBound(i) THEN
-                $IF INFORM_DESIGNTIME = TRUE THEN
                 'Highlight the selected control and every control bound to it
                 DIM BindingIndex AS LONG, BoundID AS LONG
                 LINE (Control(i).Left - 5 + Control(Control(i).ParentID).Left, _
@@ -735,8 +735,8 @@ SUB __UI_UpdateDisplay
                               _RGB32(127, 105, 183, 50), BF
                     END IF
                 NEXT
-                $END IF
             END IF
+            $END IF
 
             IF __UI_IsOnHiddenTab(i) THEN GOTO BypassDisplay
 
@@ -1057,8 +1057,8 @@ SUB __UI_UpdateDisplay
     NEXT
 
     'Selection rectangle:
+    $IF INFORM_DESIGNTIME = TRUE THEN
     IF __UI_DesignMode AND __UI_SelectionRectangle THEN
-        $IF INFORM_DESIGNTIME = TRUE THEN
         IF OverlayReset = False THEN
             'Reset the helper canvas of the main form
             OverlayReset = True
@@ -1075,14 +1075,14 @@ SUB __UI_UpdateDisplay
         LINE (__UI_SelectionRectangleLeft, __UI_SelectionRectangleTop)-(__UI_MouseLeft, __UI_MouseTop), _RGB32(39, 188, 244), B
         'LINE(__UI_SelectionRectangleLeft, __UI_SelectionRectangleTop)-(__UI_MouseLeft,__UI_MouseTop), Control(__UI_FormID).SelectedBackColor, B, 255 'Dotted line
         _DEST 0
-        $END IF
     END IF
+    $END IF
 
     'Anchor markers: selected controls that don't keep the default left + top anchors
     'show a pin on each edge they follow (part of "Show invisible elements" in the editor).
     'Hidden while dragging or resizing, so they don't get in the way of the snap lines.
+    $IF INFORM_DESIGNTIME = TRUE THEN
     IF __UI_DesignMode AND __UI_ShowInvisibleControls AND __UI_IsDragging = False AND __UI_IsResizing = False AND Control(__UI_FormID).Width > 0 AND Control(__UI_FormID).Height > 0 THEN
-        $IF INFORM_DESIGNTIME = TRUE THEN
         FOR i = 1 TO UBOUND(Control)
             IF Control(i).ID = 0 OR NOT Control(i).ControlIsSelected THEN _CONTINUE
             IF Control(i).Anchor = 0 OR Control(i).Anchor = (__UI_Anchor_Left OR __UI_Anchor_Top) THEN _CONTINUE
@@ -1100,8 +1100,8 @@ SUB __UI_UpdateDisplay
             __UI_DrawAnchorMarkers i
             _DEST 0
         NEXT
-        $END IF
     END IF
+    $END IF
 
     'Size and position indicator:
     IF __UI_TotalSelectedControls > 0 AND __UI_Snapped = False AND __UI_ShowPositionAndSize THEN
@@ -1180,15 +1180,15 @@ SUB __UI_UpdateDisplay
         END IF
     END IF
 
+    $IF INFORM_DESIGNTIME = TRUE THEN
     IF __UI_DesignMode = True AND __UI_ShowInvisibleControls = True THEN
-        $IF INFORM_DESIGNTIME = TRUE THEN
         FOR i = 1 TO UBOUND(Control)
             IF Control(i).Type = __UI_Type_ContextMenu AND LEFT$(Control(i).Name, 5) <> "__UI_" THEN
                 __UI_DrawContextMenuHandle Control(i), Control(i).ControlState
             END IF
         NEXT
-        $END IF
     END IF
+    $END IF
 
     'Keep DesignMode context menus on top by drawing them last:
     FOR i = 1 TO __UI_TotalActiveMenus
@@ -2218,8 +2218,8 @@ $END IF
         ELSE
             'Mouse button is still pressed
             IF __UI_ReorderingID THEN __UI_ReorderUpdate
+            $IF INFORM_DESIGNTIME = TRUE THEN
             IF __UI_DesignMode THEN
-                $IF INFORM_DESIGNTIME = TRUE THEN
                 IF __UI_ResizeHandleHover = 0 AND (__UI_MouseTop <> __UI_MouseDownTop OR __UI_MouseLeft <> __UI_MouseDownLeft) THEN
                     IF __UI_IsDragging = False AND __UI_SelectionRectangle = False THEN
                         __UI_IsDragging = True
@@ -2272,8 +2272,8 @@ $END IF
                         OriginalDragY = __UI_DragY
                     END IF
                 END IF
-                $END IF
             END IF
+            $END IF
 
             IF TIMER - JustEnteredTextBox < .3 THEN JustEnteredTextBox = TIMER
 
@@ -3445,8 +3445,8 @@ $END IF
     END IF
 
     'Control-specific keyboard handler:
+    $IF INFORM_DESIGNTIME = TRUE THEN
     IF __UI_DesignMode THEN
-        $IF INFORM_DESIGNTIME = TRUE THEN
         IF __UI_KeyHit = 27 THEN
             FOR i = 1 TO UBOUND(Control)
                 Control(i).ControlIsSelected = False
@@ -3454,8 +3454,8 @@ $END IF
             __UI_TotalSelectedControls = 0
             __UI_FirstSelectedID = 0
         END IF
-        $END IF
     END IF
+    $END IF
 
     IF __UI_Focus > 0 AND __UI_KeyHit <> 0 AND __UI_DesignMode = False THEN
         __UI_PropertyGridKey
@@ -9735,8 +9735,8 @@ SUB __UI_DrawMenuBar (This AS __UI_ControlTYPE, ControlState AS _BYTE)
             LINE (__UI_MenuBarOffset + This.HotKeyOffset, ((This.Height \ 2) + (_ULINESPACING + (((_FONT = 8) * -1) * __UI_Font8Offset + ((_FONT = 16) * -1) * __UI_Font16Offset)) \ 2) - 1)-STEP(Temp& - 1, 0), _DEFAULTCOLOR
         END IF
 
+        $IF INFORM_DESIGNTIME = TRUE THEN
         IF __UI_DesignMode THEN
-            $IF INFORM_DESIGNTIME = TRUE THEN
             IF This.Left + This.Width = __UI_NewMenuBarTextLeft THEN
                 'Last menu bar item. Next is "Add new"
                 _DEST Control(__UI_FormID).Canvas
@@ -9745,8 +9745,8 @@ SUB __UI_DrawMenuBar (This AS __UI_ControlTYPE, ControlState AS _BYTE)
                 LINE (__UI_NewMenuBarTextLeft + __UI_MenuBarOffset, ((This.Height \ 2) - (_ULINESPACING + (((_FONT = 8) * -1) * __UI_Font8Offset + ((_FONT = 16) * -1) * __UI_Font16Offset)) \ 2))-STEP(__UI_PrintWidth("Add new"), (_ULINESPACING + (((_FONT = 8) * -1) * __UI_Font8Offset + ((_FONT = 16) * -1) * __UI_Font16Offset))), Control(__UI_FormID).BackColor, BF
                 __UI_PrintString __UI_NewMenuBarTextLeft + __UI_MenuBarOffset, ((This.Height \ 2) - (_ULINESPACING + (((_FONT = 8) * -1) * __UI_Font8Offset + ((_FONT = 16) * -1) * __UI_Font16Offset)) \ 2), "Add new"
             END IF
-            $END IF
         END IF
+        $END IF
         '---
 
         __UI_MakeHardwareImageFromCanvas This
