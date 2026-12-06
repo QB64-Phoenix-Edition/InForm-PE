@@ -10,6 +10,13 @@ $END IF
 
 $INCLUDEONCE
 
+'Designer support (the design-mode code the editor and its preview use) is left out of
+'user programs. The editor and the preview opt in with $LET INFORM_DESIGNTIME = TRUE
+'before including InForm.bi.
+$IF INFORM_DESIGNTIME = UNDEFINED THEN
+    $LET INFORM_DESIGNTIME = FALSE
+$END IF
+
 '$INCLUDE:'InFormVersion.bi'
 '$INCLUDE:'extensions/System.bi'
 '$INCLUDE:'extensions/Memory.bi'
@@ -458,7 +465,11 @@ DIM SHARED __UI_DefaultButtonID AS LONG
 DIM SHARED __UI_KeyHit AS LONG, __UI_KeepFocus AS _BYTE
 DIM SHARED __UI_Focus AS LONG, __UI_PreviousFocus AS LONG, __UI_KeyboardFocus AS _BYTE
 DIM SHARED __UI_HoveringID AS LONG, __UI_LastHoveringID AS LONG, __UI_BelowHoveringID AS LONG
-DIM SHARED __UI_InputLocked AS _BYTE ' mouse and keyboard are ignored (the designer's preview, while the editor shows a dialog for it)
+$IF INFORM_DESIGNTIME = TRUE THEN
+    DIM SHARED __UI_InputLocked AS _BYTE ' mouse and keyboard are ignored (the designer's preview, while the editor shows a dialog for it)
+$ELSE
+    CONST __UI_InputLocked = _FALSE
+$END IF
 DIM SHARED __UI_IsDragging AS _BYTE, __UI_DraggingID AS LONG
 DIM SHARED __UI_IsResizing AS _BYTE, __UI_ResizingID AS LONG
 DIM SHARED __UI_ResizeHandleHover AS _BYTE
@@ -485,7 +496,12 @@ DIM SHARED __UI_NewMenuBarTextLeft AS INTEGER, __UI_DefaultCaptionIndent AS INTE
 DIM SHARED __UI_ForceRedraw AS _BYTE, __UI_AutoRefresh AS _BYTE
 DIM SHARED __UI_IsDrawing AS _BYTE ' _TRUE while __UI_UpdateDisplay runs (so it isn't entered again from __UI_BeforeUpdateDisplay)
 DIM SHARED __UI_CurrentTitle AS STRING
-DIM SHARED __UI_DesignMode AS _BYTE, __UI_FirstSelectedID AS LONG
+$IF INFORM_DESIGNTIME = TRUE THEN
+    DIM SHARED __UI_DesignMode AS _BYTE
+$ELSE
+    CONST __UI_DesignMode = _FALSE ' always off in user programs, so design-mode branches compile away
+$END IF
+DIM SHARED __UI_FirstSelectedID AS LONG
 DIM SHARED __UI_WaitMessage AS STRING, __UI_TotalSelectedControls AS LONG
 DIM SHARED __UI_WaitMessageHandle AS LONG, __UI_EditorMode AS _BYTE
 DIM SHARED __UI_LastRenderedCharCount AS LONG

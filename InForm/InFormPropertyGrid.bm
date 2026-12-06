@@ -726,6 +726,7 @@ END FUNCTION
 
 ''' @brief Called by __UI_DrawContainer in the designer: draws a frame's row definitions as the rows will look,
 ''' with a scrollbar (scrolled by the mouse wheel) when they don't fit, like the grid has when the program runs.
+$IF INFORM_DESIGNTIME = TRUE THEN
 SUB __UI_PropertyGridDrawMock (frameID AS LONG)
     DIM pgText AS STRING, pgLine AS STRING, pgPos AS LONG, pgTop AS INTEGER, pgEditLeft AS INTEGER, pgRight AS INTEGER
     DIM pgKey AS STRING, pgKind AS _BYTE, pgLabel AS STRING, pgExtra AS STRING
@@ -845,6 +846,7 @@ SUB __UI_PropertyGridDrawMock (frameID AS LONG)
     _FONT pgPrevFont
     _DEST pgPrevDest
 END SUB
+$END IF
 
 '-----------------------------------------------------------------------------------------------------------------------
 ' Public API

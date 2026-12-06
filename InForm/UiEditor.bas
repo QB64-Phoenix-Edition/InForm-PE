@@ -18,6 +18,10 @@ $VERSIONINFO:Web='https://github.com/QB64-Phoenix-Edition/InForm-PE'
 $VERSIONINFO:Comments='https://github.com/QB64-Phoenix-Edition/InForm-PE'
 
 $LET INFORM_VERSION_RESOURCE = TRUE
+
+'Include InForm's designer support (design-mode code that user programs leave out)
+$LET INFORM_DESIGNTIME = TRUE
+
 '$INCLUDE:'InFormVersion.bi'
 
 $EXEICON:'./resources/InForm.ico'

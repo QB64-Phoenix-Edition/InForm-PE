@@ -1000,7 +1000,9 @@ END SUB
 SUB __UI_DataGridsUpdate
     DIM dgGrid AS LONG, frameID AS LONG, dgLook AS STRING
 
+    $IF INFORM_DESIGNTIME = TRUE THEN
     IF __UI_DesignMode THEN __UI_DataGridsFromDesign: EXIT SUB
+    $END IF
     IF __UI_TotalDataGrids = 0 THEN EXIT SUB
     FOR dgGrid = 1 TO __UI_TotalDataGrids
         frameID = __UI_DataGrids(dgGrid).FrameID
@@ -1506,6 +1508,7 @@ END SUB
 
 ''' @brief Called by __UI_DataGridsUpdate in the designer: frames whose Text is a grid definition show the grid,
 ''' built again when the Text changes. Nothing reacts to the mouse or keyboard, except the wheel, which scrolls.
+$IF INFORM_DESIGNTIME = TRUE THEN
 SUB __UI_DataGridsFromDesign
     DIM dgID AS LONG, dgGrid AS LONG, dgTop AS LONG, dgLeft AS LONG, dgLook AS STRING
 
@@ -1538,6 +1541,7 @@ SUB __UI_DataGridsFromDesign
         END IF
     NEXT
 END SUB
+$END IF
 
 '-----------------------------------------------------------------------------------------------------------------------
 ' Public API
